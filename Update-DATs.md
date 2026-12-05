@@ -6,24 +6,28 @@ Update the DATS from those specific links:
 
 # Handhelds & TVGames DAT
 
-Because **Arcade Database (ArcadeItalia)** groups dedicated LCD/VFD handhelds, tabletops, mini-arcades, and Plug n' Play TV consoles together under the **`Handheld`** genre, you can export the entire combined set in one step:
+## Generating an Updated MAME Handheld & TV Games XML DAT (via Arcade Database)
 
-1. **Open the Handheld Genre Page**
-   Navigate to the [Arcade Database Handheld Search](https://arcadeitalia.net) (already filtered to **Genre: `Handheld`** with **`MameCab only`** unchecked).
+To generate an updated **MAME XML DAT** containing playable dedicated LCD/VFD/LED handhelds, cartridge handhelds, and Plug n' Play TV consoles (matching the `<mame>` `-listxml` format), use **Arcade Database (ArcadeItalia)**:
 
-2. **Adjust Optional Filters**
-   * **Emulation Status**:
-     * Leave on **`All`** to include every dumped handheld and Plug n' Play TV game (including `Preliminary` SunPlus/GeneralPlus units).
-     * Expand **Additional filters -> General** and set **Emulation** to **`Working and imperfect`** (or check **`Exclude not working`** in the export panel) to include only playable machines.
-   * **Parents / Clones**:
-     * Leave on **`Parents and clones`** (default) to include regional variants and bootlegs, or select **`Parents only`** at the top if you want a smaller set.
-   * *(If you changed any filter above, click **Search** to refresh the list before exporting).*
+1. **Open the Handheld Genre Search Page**
+   Navigate to the [Arcade Database Handheld Search](https://arcadeitalia.net) (pre-filtered to **Genre: `Handheld`** with **`MameCab only`** disabled).
 
-3. **Configure the Export Options**
-   click on **Options / Export results** section at the bottom of the search options and set:
-   * **Title**: `MAME Handheld & TV Games 0.289` *(sets the `<description>` tag in the XML header)*
-   * **Format**: Select **`MAME (xml)`**
-   * **Release**: Leave on **`(select)`** to preserve standard `merge="..."` attributes, or choose **`Non-merged set`**
-   * **Other options**: Check **`Exclude mechanical games`** if you want to omit mechanical units (such as *Dark Tower*).
+2. **Filter to Playable Sets (Avoids Server Export Timeouts)**
+   > **Note:** Exporting the unfiltered `Handheld` genre (1,500+ machines) exceeds ArcadeItalia's export limit and returns a `No games found` error. Filtering out `Preliminary` (unplayable) dumps keeps the list compact and ensures every exported machine actually runs in MAME.
+   * Ensure **`MameCab only`** is **unchecked** (both in the top bar and directly below the `Genre` dropdown).
+   * Expand **Additional filters** -> **General**.
+   * Set **Emulation** to **`Working and imperfect`**.
+   * Click **Search** to apply the filter and refresh the active session.
 
-4. **Download the DAT**
+3. **Export the MAME XML File**
+   * Directly above the results list, click **Options** -> **Export the results**.
+   * In the **Export to a file** panel, set:
+     * **Title**: `MAME Handheld & TV Games 0.289`
+     * **Format**: **`MAME (xml)`**
+     * **Release**: Leave on **`(select)`** (default) or choose **`Non-merged set`**
+   * Click **Export** to download the `.xml` file *(ensure pop-ups and session cookies are enabled for `adb.arcadeitalia.net`)*.
+
+4. **Using the Exported DAT**
+   * Load the downloaded `.xml` directly into **ClrMamePro**, **RomCenter**, or **RomVault**.
+   * Because cartridge-based handhelds (*Game Boy*, *GBA*, *Game Gear*, *Lynx*, *NeoGeo Pocket*, *WonderSwan*) are included under the `Handheld` genre, your ROM manager will expect their small system BIOS `.zip` archives alongside the standalone LCD/TV game ROMs.
