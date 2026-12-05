@@ -20,7 +20,7 @@ Because **Arcade Database (ArcadeItalia)** groups dedicated LCD/VFD handhelds, t
    * *(If you changed any filter above, click **Search** to refresh the list before exporting).*
 
 3. **Configure the Export Options**
-   Scroll down to the **Export to a file** section at the bottom of the page and set:
+   click on **Options / Export results** section at the bottom of the search options and set:
    * **Title**: `MAME Handheld & TV Games 0.289` *(sets the `<description>` tag in the XML header)*
    * **Format**: Select **`MAME (xml)`**
    * **Release**: Leave on **`(select)`** to preserve standard `merge="..."` attributes, or choose **`Non-merged set`**
